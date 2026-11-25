@@ -16,7 +16,7 @@ criterion = nn.MSELoss()
 optimizer = optim.SGD(model.parameters(), lr=0.01)
 
 # Training loop
-for epoch in range(200):
+for epoch in range(1000):  # 200 epochs was not enough to reach w=2, b=1
 
     # Forward pass
     predictions = model(X)
@@ -27,7 +27,7 @@ for epoch in range(200):
     loss.backward()
     optimizer.step()
 
-    if epoch % 20 == 0:
+    if epoch % 100 == 0:
         print(f"Epoch {epoch}, Loss: {loss.item()}")
 
 print("Learned weight:", model.weight.item())
